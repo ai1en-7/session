@@ -1,0 +1,12 @@
+{%extends 'base.html'%}
+{%block title%}Главная{%endblock%}
+{%block content%}
+{%for book in books%}
+<div class="card">
+    <h2>{{book.name}}</h2>
+    <p>{{book.decription}}</p>
+    <p>{{book.year}}</p>
+    <h3>{{book.cost}}</h3>
+</div>
+{%endfor%}
+{%endblock%}

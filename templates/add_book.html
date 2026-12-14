@@ -1,0 +1,26 @@
+{% extends "base.html"%}
+{%block title%}Главная{%endblock%}
+{%block content%}
+<form method="post">
+    <p>
+        <label for="name">Имя</label>
+        <input type="text" name="name" required>
+    </p>
+    <p>
+        <label for="decription">Описание</label>
+        <input type="text" name="decription" required>
+    </p>
+    <p>
+        <label for="year">Год</label>
+        <input type="number" name="year" required>
+    </p>
+    <p>
+        <label for="cost">Цена</label>
+        <input type="number" name="cost" required>
+    </p>
+    <button type="submit">Добавить</button>
+</form>
+{%if error%}
+<p>Ошибка: {{error}}</p>
+{%endif%}
+{%endblock%}
