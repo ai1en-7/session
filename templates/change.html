@@ -1,0 +1,27 @@
+{% extends "base.html"%}
+{%block title%}Изменить книгу{%endblock%}
+{%block content%}
+<h1>Изменить книгу</h1>
+<form method="post">
+    <p>
+        <label for="name">Имя</label>
+        <input type="text" name="name" value="{{book.name}}" required>
+    </p>
+    <p>
+        <label for="decription">Описание</label>
+        <input type="text" name="decription" value="{{book.decription}}" required>
+    </p>
+    <p>
+        <label for="year">Год</label>
+        <input type="number" name="year" value="{{book.year}}" required>
+    </p>
+    <p>
+        <label for="cost">Цена</label>
+        <input type="number" name="cost" value="{{book.cost}}" required>
+    </p>
+    <button type="submit">Изменить</button>
+</form>
+{%if error%}
+<p>Ошибка: {{error}}</p>
+{%endif%}
+{%endblock%}

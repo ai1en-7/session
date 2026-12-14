@@ -7,11 +7,19 @@
     <title>{%block title%}{%endblock%}</title>
 </head>
 <body>
-    <header>
+    <header class="header">
         <div class="logo">Library</div>
         <nav class="nav">
             <a href="/">Главная</a>
+            {%if current_user%}
             <a href="{{url_for('add_book')}}">Добавить книгу</a>
+            <form method="post" action="{{url_for('logout')}}">
+                <button type="submit">выйти</button>
+            </form>
+            {%else%}
+            <a href="{{url_for('register')}}">Регистрация</a>
+            <a href="{{url_for('login')}}">Авторизация</a>
+            {%endif%}
         </nav>
     </header>
     {%block content%}{%endblock%}

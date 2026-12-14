@@ -6,7 +6,18 @@
     <h2>{{book.name}}</h2>
     <p>{{book.decription}}</p>
     <p>{{book.year}}</p>
+    <p>
+        {%if book.genre%}
+        <a href="{{url_for('book_genres', genre_id = book.genre.id)}}">{{book.genre.name}}</a>
+        {%else%}
+        - 
+        {%endif%}
+    </p>
     <h3>{{book.cost}}</h3>
+    <div class="dop">
+        <button><a href="{{url_for('change_book', book_id=book.id)}}">Изменить</a></button>
+        <button><a href="{{url_for('delete_book', book_id=book.id)}}">Удалить</a></button>
+    </div>
 </div>
 {%endfor%}
 {%endblock%}
